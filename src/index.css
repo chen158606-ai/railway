@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #E4DDD1;
+    --bg-bar: #F5F0E8;
+    --bg-card: #F1EBE2;
+    --color-green: #66836A;
+    --color-deep-green: #354B43;
+    --color-red: #B92E20;
+    --color-gold: #D8A25B;
+    --text-primary: #302D28;
+    --text-secondary: #807B73;
+    --badge-locked: #C5C5C5;
+    --border-hairline: #D4CBB9;
+  }
+
+  html, body {
+    background-color: #D7CFC1;
+    color: var(--text-primary);
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+}
+
+.font-serif-heritage {
+  font-family: 'Noto Serif TC', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4-Sided Postage Stamp Perforated Frame */
+.stamp-frame-wrap {
+  filter: drop-shadow(0 3px 6px rgba(48, 45, 40, 0.14));
+}
+
+.stamp-frame {
+  position: relative;
+  padding: 10px;
+  background-color: transparent;
+}
+
+.stamp-frame-body {
+  position: relative;
+  background-color: #F3EDE2;
+  padding: 2px;
+}
+
+.stamp-edge-top,
+.stamp-edge-bottom {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 9px;
+  pointer-events: none;
+}
+
+.stamp-edge-top {
+  top: 0;
+  background-image: radial-gradient(circle at 8px 0px, transparent 4.5px, #F3EDE2 4.8px);
+  background-size: 16px 9px;
+  background-repeat: repeat-x;
+}
+
+.stamp-edge-bottom {
+  bottom: 0;
+  background-image: radial-gradient(circle at 8px 9px, transparent 4.5px, #F3EDE2 4.8px);
+  background-size: 16px 9px;
+  background-repeat: repeat-x;
+}
+
+.stamp-edge-left,
+.stamp-edge-right {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 9px;
+  pointer-events: none;
+}
+
+.stamp-edge-left {
+  left: 0;
+  background-image: radial-gradient(circle at 0px 8px, transparent 4.5px, #F3EDE2 4.8px);
+  background-size: 9px 16px;
+  background-repeat: repeat-y;
+}
+
+.stamp-edge-right {
+  right: 0;
+  background-image: radial-gradient(circle at 9px 8px, transparent 4.5px, #F3EDE2 4.8px);
+  background-size: 9px 16px;
+  background-repeat: repeat-y;
+}
+
+.stamp-corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background-color: #F3EDE2;
+  pointer-events: none;
+}
+
+/* Vintage Ticket Serrated Edge (used in GrandCompleteView) */
+.ticket-card {
+  position: relative;
+  background-color: #F5F0E8;
+  border: 1px solid #D4CBB9;
+  border-radius: 12px;
+}
+
+.ticket-serrated-top {
+  background-image: radial-gradient(circle at 8px 0px, #E4DDD1 4.5px, transparent 5px);
+  background-size: 16px 8px;
+  background-repeat: repeat-x;
+}
+
+.ticket-serrated-bottom {
+  background-image: radial-gradient(circle at 8px 8px, #E4DDD1 4.5px, transparent 5px);
+  background-size: 16px 8px;
+  background-repeat: repeat-x;
+}
+
+/* QR Scanner animated line */
+@keyframes scanLine {
+  0% {
+    transform: translateY(10px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(188px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px);
+    opacity: 0.4;
+  }
+}
+
+.animate-scan-line {
+  animation: scanLine 2.4s ease-in-out infinite;
+}
+
+/* Vintage Stamp Slap */
+@keyframes stampSlap {
+  0% {
+    transform: scale(2.1) rotate(-18deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.92) rotate(-6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+}
+
+.animate-stamp-slap {
+  animation: stampSlap 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Steam rising animation for Bathhouse */
+@keyframes steamRise {
+  0% {
+    transform: translateY(10px) scaleX(1);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-28px) scaleX(1.18);
+    opacity: 0;
+  }
+}
+
+.animate-steam-1 {
+  animation: steamRise 2.8s ease-out infinite;
+}
+.animate-steam-2 {
+  animation: steamRise 3.2s ease-out 0.9s infinite;
+}
+.animate-steam-3 {
+  animation: steamRise 2.6s ease-out 1.6s infinite;
+}
+
+/* Custom scrollbar inside mobile viewport */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-line,
+  .animate-stamp-slap,
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3 {
+    animation: none !important;
+  }
+}

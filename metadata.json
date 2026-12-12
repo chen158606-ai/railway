@@ -1,0 +1,6 @@
+{
+  "name": "國家鐵道博物館－鐵道時光探索任務",
+  "description": "國家鐵道博物館遊戲化互動導覽 Web App，結合展區探索、互動園區地圖、模擬 QR Code 任務啟動、五大展區歷史情境體驗與紀念徽章收集。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
